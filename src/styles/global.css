@@ -264,3 +264,9 @@ main {
 	font-size: 0.9rem;
 	color: var(--muted);
 }
+.site-footer .wrap {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 0.5rem 1.5rem;
+}
