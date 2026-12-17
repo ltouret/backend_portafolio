@@ -4,12 +4,27 @@ import ProjectCard from '../../components/ProjectCard.astro';
 import { getProjects } from '../../lib/projects';
 
 const projects = await getProjects();
+const featured = projects.filter((p) => p.data.featured);
+const other = projects.filter((p) => !p.data.featured);
 ---
 
 <Base title="Projects" description="Everything I've built, newest first.">
 	<h1>Projects</h1>
 	<p class="muted">Everything I've built, newest first.</p>
-	<ul class="project-list">
-		{projects.map((project) => <ProjectCard project={project} />)}
-	</ul>
+
+	<section class="project-group" aria-labelledby="selected-heading">
+		<h2 id="selected-heading">Selected</h2>
+		<ul class="project-list">
+			{featured.map((project) => <ProjectCard project={project} />)}
+		</ul>
+	</section>
+
+	{other.length > 0 && (
+		<section id="other" class="project-group" aria-labelledby="other-heading">
+			<h2 id="other-heading">Other</h2>
+			<ul class="project-list">
+				{other.map((project) => <ProjectCard project={project} />)}
+			</ul>
+		</section>
+	)}
 </Base>
