@@ -1,6 +1,6 @@
 ---
 title: Reimagined-KMI
-summary: A command-line pastebin in pure PHP, with no framework or database. Pipe text to curl and get back a short link.
+summary: A pastebin for the terminal in one PHP file, with no framework and no database. Pipe text to curl and get a link back.
 stack: [PHP, Docker, Bash]
 date: 2024-10-20
 repo: https://github.com/ltouret/reimagined-kmi
@@ -9,17 +9,18 @@ url: https://kmi.ltouret.dev
 
 ## What it is
 
-A pastebin you use from the terminal, written in plain PHP with no dependencies. You upload with `cat file | curl -F 'kmi=<-' <domain>` and get back a link with a random 10-character ID. Anyone can paste, no account needed.
+My own take on a command-line pastebin. You run `cat file | curl -F 'kmi=<-' <domain>` and get back a link with a random 10-character ID. There are no accounts. It's plain PHP with no dependencies, served by PHP's built-in server, and it runs as one of the live demos on my [home lab](/projects/home-lab/).
 
-## How it works
+## Keeping it small on purpose
 
-- **One file, split by role:** `index.php` has a small router that switches on the HTTP method, and service functions that handle storage.
-- **Flat-file storage:** each paste is saved as a file in `uploads/`. Once there are more than 1000, the oldest one is deleted.
-- **Limits and errors:** pastes are capped at 512 KB. The server answers with proper status codes: `201` on upload, and `400`, `404`, `405`, `413` or `500` for errors.
-- **Terminal-friendly home page:** `GET /` returns a man-page-style help text. It's colored with ANSI codes when the client is curl, and plain text in a browser.
+The whole app is one `index.php`, split into a router at the bottom and service functions above it. The router started as nested `if`s, and I replaced it with a `switch` on the HTTP method once there were enough cases to get lost in.
 
-## Running it
+There's no database. Each paste is a file in `uploads/`, named by its ID. A paste over 512 KB gets a `413`, and an empty one a `400`. Once there are more than 1000 files, each new upload deletes an old one, so the disk can't fill up. Errors are thrown with their HTTP status as the exception code and turned into responses in one place.
 
-- Runs on PHP's built-in server, started by a shell script, or in an Alpine PHP Docker image.
-- The public domain comes from a `.env` file.
-- Bash scripts in `tools/` load-test GET and POST with 1000 requests each and clear out the uploads folder.
+## Built for curl first
+
+`GET /` returns help text laid out like a man page. When the User-Agent is curl, the server colors it with ANSI codes. A browser gets the same text without them.
+
+## Testing it
+
+There's no test suite. When I suspected a memory leak, I wrote Bash scripts that send 1000 uploads and 1000 reads in a row so I could watch the server under load, plus one to empty the uploads folder afterwards.

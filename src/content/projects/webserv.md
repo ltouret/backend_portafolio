@@ -4,6 +4,7 @@ summary: An HTTP/1.1 server written from scratch in C++, with an nginx-style con
 stack: [C++, HTTP, CGI, PHP]
 date: 2022-06-05
 repo: https://github.com/ltouret/webserv
+featured: true
 ---
 
 ## What it is
