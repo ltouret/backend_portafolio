@@ -201,10 +201,17 @@ main {
 }
 .project .meta {
 	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
+	align-items: flex-end;
 	justify-content: space-between;
-	gap: 0.5rem 1rem;
+	gap: 1rem;
+}
+/* Tags wrap inside their own box; the year stays pinned bottom-right. */
+.project .meta .tags {
+	flex: 1;
+	min-width: 0;
+}
+.project .meta time {
+	flex-shrink: 0;
 }
 .tags {
 	display: flex;
@@ -221,6 +228,10 @@ main {
 	border: 1px solid var(--border);
 	border-radius: 999px;
 	padding: 0.05rem 0.6rem;
+}
+
+.project-group + .project-group {
+	margin-top: 2.5rem;
 }
 
 /* Project detail */

@@ -6,6 +6,7 @@ import { site } from '../site';
 
 const projects = await getProjects();
 const featured = projects.filter((p) => p.data.featured);
+const otherCount = projects.length - featured.length;
 ---
 
 <Base>
@@ -22,7 +23,7 @@ const featured = projects.filter((p) => p.data.featured);
 	<section aria-labelledby="featured-heading">
 		<div class="section-head">
 			<h2 id="featured-heading">Selected projects</h2>
-			<a href="/projects/">All projects ({projects.length}) →</a>
+			{otherCount > 0 && <a href="/projects/#other">More projects ({otherCount}) →</a>}
 		</div>
 		<ul class="project-list">
 			{featured.map((project) => <ProjectCard project={project} />)}
