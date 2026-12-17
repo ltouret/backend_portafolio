@@ -13,7 +13,7 @@ The live demos on this site run on three machines I set up and look after myself
 ## What runs on it
 
 - The live demos of [H42N42](/projects/h42n42/) and [Reimagined-KMI](/projects/reimagined-kmi/).
-- Static sites, such as my [red-black tree visualization](https://github.com/ltouret/redBlackWeb).
+- Static sites, such as my [red-black tree visualization](https://redblack.ltouret.dev/) and a [browser teleprompter](https://teleprompter.ltouret.dev/).
 - A few private services for my own use.
 
 ## How it's set up
